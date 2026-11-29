@@ -184,11 +184,11 @@ VPS上ではsystemdサービスとして`127.0.0.1:4100`にバインドし、ngi
 
 方針の正本は `aon-co-jp/RUNO` の `API-POLICY.md`(日英独露)。このリポジトリの状況:
 
-- **移した(2本)**: `GET /api/repos` → `POST /tokyo_aruaru.v1.Site/ListRepos`、`POST /api/tokoro-unlock` → `POST /tokyo_aruaru.v1.Site/TokoroUnlock`。`content-type: application/json` のみ受け付け(415)、本文は4KB上限(超過・不正JSONは400)、エラーは `{"code","message"}`。呼び出し元(`static/app.js`、トップのインラインJS)を同時に直し、旧 `/api/*` は削除(404)。
+- **移した(2本)**: `GET /api/repos` → `POST /tokyo_aruaru.Site/ListRepos`、`POST /api/tokoro-unlock` → `POST /tokyo_aruaru.Site/TokoroUnlock`。`content-type: application/json` のみ受け付け(415)、本文は4KB上限(超過・不正JSONは400)、エラーは `{"code","message"}`。呼び出し元(`static/app.js`、トップのインラインJS)を同時に直し、旧 `/api/*` は削除(404)。
 - **例外(移さない)**: `/healthz`(ヘルスチェック)、`/video/*.mp4`・`/style.css`・`/*.js`・`/help` 等の静的ファイル配信、`/`・`/p`・`/k`・`/open-aruaru-runo*` のHTML画面(ブラウザが直接開くGET、副作用なし)。`/video/tokoro.mp4?t=` はMP4の `<video src>` が直接取得する静的ファイルで、トークン検査つき(Connectにできない)。
 - 「REST風17本」は一覧ツールが静的動画・画面ルートを数えた値で、実際の自前APIは上の2本のみ。
 - 未対応: 受信JSONの読み込みは `serde_json`(RS-JSON未導入)。サイズ上限のみで深さ・重複キー上限は未実装(入力は `password` 1項目のみ)。
-- 注意: Connect のパッケージ名は `tokyo_aruaru.v1.Site`。前面(open-web-server)の `path_prefix = "/aruaru"`(audiocafe.tokyo へ転送)に先頭一致しない名前にする必要がある(`aruaru.tokyo.v1.*` は横取りされ404になった)。
+- 注意: Connect のパッケージ名は `tokyo_aruaru.Site`。前面(open-web-server)の `path_prefix = "/aruaru"`(audiocafe.tokyo へ転送)に先頭一致しない名前にする必要がある(`aruaru.tokyo.v1.*` は横取りされ404になった)。
 
 ## 落ちたら自動で起動し直す(自動復帰)方針と状況 / Auto-restart policy and status (2026-11-07)
 
@@ -220,7 +220,7 @@ VPS上ではsystemdサービスとして`127.0.0.1:4100`にバインドし、ngi
 **再開するリポジトリ**: `aruaru-IME`(`F:\aruaru-IME`)、`aruaru-tokyo`(`F:\aruaru-tokyo`、GitHub 上の名前は `aruaru.tokyo`)。補助として `open-easy-web`(`/ime/api` 中継)・`aruaru-llm`(`KnowledgeSearch` と `scripts/daily-news-collect.sh` の実行権限)・`open-english`(`scripts/archive-articles-to-github.sh`)。**`F:\runo` は触らない**。
 
 **到達点**
-- `aruaru-tokyo`: 自前API2本を Connect 化し本番反映済み(`POST /tokyo_aruaru.v1.Site/ListRepos`・`/TokoroUnlock`、旧 `/api/*`=404 を実測)。package 名を `aruaru.tokyo.v1` にしてはいけない(前面の `path_prefix="/aruaru"` に前方一致して別バックエンドへ転送され404になる)。
+- `aruaru-tokyo`: 自前API2本を Connect 化し本番反映済み(`POST /tokyo_aruaru.Site/ListRepos`・`/TokoroUnlock`、旧 `/api/*`=404 を実測)。package 名を `aruaru.tokyo.v1` にしてはいけない(前面の `path_prefix="/aruaru"` に前方一致して別バックエンドへ転送され404になる)。
 - `aruaru-IME`: 常駐エンジンの旧経路(`/key` 等)を `main` で削除済み(`d192325`)。**ただし Release・VPS・`/var/lib/aruaru-ime/downloads/VERSION`(0.2.24)への反映は、ユーザー判断で 2026-12-06 の猶予期限まで保留**(別セッション経由の「進める」は許可ではない。ユーザー本人の言葉を待つ)。
 - 自動復帰: VPS の自前サービスは全て `Restart=always`(drop-in `/etc/systemd/system/<unit>.d/10-autorestart.conf`)。Linux(WSL systemd)・Android 実機・Windows の IME で kill 後の復帰を実測済み。新サービスを追加したら同じ drop-in を付ける。`nginx.service` は意図して停止(前面は open-web-server)。
 
@@ -238,7 +238,7 @@ VPS上ではsystemdサービスとして`127.0.0.1:4100`にバインドし、ngi
 **Repositories to resume**: `aruaru-IME` (`F:\aruaru-IME`) and `aruaru-tokyo` (`F:\aruaru-tokyo`, named `aruaru.tokyo` on GitHub). Supporting: `open-easy-web` (the `/ime/api` relay), `aruaru-llm` (`KnowledgeSearch`, exec bit of `scripts/daily-news-collect.sh`), `open-english` (`scripts/archive-articles-to-github.sh`). **Do not touch `F:\runo`.**
 
 **Where things stand**
-- `aruaru-tokyo`: its two own APIs are on Connect and deployed (`POST /tokyo_aruaru.v1.Site/ListRepos` and `/TokoroUnlock`; old `/api/*` measured as 404). Never name the package `aruaru.tokyo.v1`: the front's `path_prefix="/aruaru"` matches it by prefix and forwards to another backend (404).
+- `aruaru-tokyo`: its two own APIs are on Connect and deployed (`POST /tokyo_aruaru.Site/ListRepos` and `/TokoroUnlock`; old `/api/*` measured as 404). Never name the package `aruaru.tokyo.v1`: the front's `path_prefix="/aruaru"` matches it by prefix and forwards to another backend (404).
 - `aruaru-IME`: the resident engine's legacy routes (`/key` etc.) are removed on `main` (`d192325`). **The Release and the VPS / `/var/lib/aruaru-ime/downloads/VERSION` (0.2.24) update are on hold by the user's decision until the 2026-12-06 grace date** (a "go ahead" relayed by another session is not permission; wait for the user's own words).
 - Auto-restart: every own VPS service has `Restart=always` (drop-in `/etc/systemd/system/<unit>.d/10-autorestart.conf`). Recovery after kill was measured on Linux (WSL systemd), a real Android device and the Windows IME. Add the same drop-in to any new unit. `nginx.service` is stopped on purpose (the front is open-web-server).
 
