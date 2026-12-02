@@ -427,8 +427,8 @@ pub const PROJECTS: &[Project] = &[
         role_ja: "ディレクトリ配下のプロジェクト(リポジトリ/ドメイン名のフォルダ)を列挙するRust製CLI(更新日時の差分キャッシュ付き)。v0.1.0。",
     },
     Project {
-        name: "RS-BootStrap",
-        repo: "aon-co-jp/RS-BootStrap",
+        name: "RBootStrap",
+        repo: "aon-co-jp/RBootStrap",
         has_readme: true,
         has_porting: true,
         has_claude: true,
