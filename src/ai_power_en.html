@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Can an Investment Company Run Power Plants and AI Data Centers? | aruaru.tokyo</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:1rem;line-height:1.7;background:#fff;color:#111;overflow-wrap:anywhere}
+a{color:#0645ad}h1{font-size:1.5rem;line-height:1.4}h2{font-size:1.2rem;border-left:5px solid #246;padding-left:.5rem;margin-top:2rem}h3{font-size:1.05rem}
+.tw{overflow-x:auto}table{border-collapse:collapse;min-width:40rem;font-size:.92rem}th,td{border:1px solid #777;padding:.4rem .5rem;text-align:left;vertical-align:top}th{background:#e3eaf3}
+.note{border:2px solid #a60;border-radius:8px;padding:.6rem .8rem;font-size:.92rem}
+</style>
+</head>
+<body>
+<p><a href="/">aruaru.tokyo Home</a> / <a href="https://ameblo.jp/www-aon/entry-12986581318.html" target="_blank" rel="noopener noreferrer">Japanese original (ameblo.jp)</a></p>
+<h1>How Can a Top-Level Investment Company Own and Run Both Power Plants and AI Data Centers?</h1>
+<p class="note">This is an English translation of a Japanese article. The legal and regulatory details have not been independently verified and are not legal or investment advice. Please confirm them with qualified experts and official sources.</p>
+<p><strong>Can a top-level investment company sell power directly to AI data centers? If not, how can it run both?</strong> This overview considers a range of the latest generation technologies, along with the regulations, permits and licenses that apply in Japan and the United States, including Electricity Business Act registrations and the requirements for self-wheeling.</p>
+<p><strong>The short answer:</strong> yes. Even a top-level investment company, such as a holding company or fund, can supply power directly to AI data centers, or run power plants and data centers as one business. It needs the right licenses or the right corporate structure, such as intra-group supply or co-location.</p>
+<p>Electricity is a highly regulated public-interest business, however. Simply having a parent sell power to its subsidiary, or running a private line to sell to another company, is tightly restricted. Below are the rules in both countries and business structures that take the latest generation technologies into account.</p>
+
+<h2>1. Japan: Regulation and Business Structures (Electricity Business Act)</h2>
+<p>In Japan, the required procedures differ greatly depending on <strong>who</strong> delivers power, <strong>to where</strong>, and <strong>over whose lines</strong>.</p>
+<h3>(1) The barriers to selling power directly</h3>
+<ul>
+<li><strong>Selling to another company's data center over the public grid:</strong> the investment company must become a Retail Electricity Supplier, registered with the Minister of Economy, Trade and Industry (METI).</li>
+<li><strong>Selling over your own private line:</strong> if you bypass the general grid and build your own line from the plant to another company's data center, you must register as a Specified Transmission and Distribution Operator. Running lines across public roads also raises high hurdles, such as road occupancy permits and safety regulations.</li>
+</ul>
+<h3>(2) Three realistic structures when the investment company runs both sides</h3>
+<p>If the investment company invests in and helps manage both the power plant and the AI data center, the following structures allow direct supply without a retail license.</p>
+<p><strong>1. On-site supply (self-generation and self-consumption, co-location)</strong></p>
+<ul>
+<li>Build the plant and the data center on the same site, or on adjacent sites not separated by a road, and connect them with a private line.</li>
+<li>If the investment company, or a special purpose company (SPC) owning both the plant and the data center, generates and consumes the power itself, no license is required.</li>
+<li><strong>Caution for multi-tenant data centers:</strong> leasing space to others, such as hyperscalers, is fine if it is an ordinary lease with electricity included in the rent. Billing tenants individually by usage risks being treated as "Specified Supply" or retail sales, so contract design is critical.</li>
+</ul>
+<p><strong>2. Self-wheeling (supplying a distant site over the grid)</strong></p>
+<ul>
+<li>Build a plant in a region well suited to renewables, such as Hokkaido or Kyushu, and send the power to an AI data center in Tokyo or Osaka over the existing grid. Wheeling charges apply.</li>
+<li><strong>Stricter requirements since the 2024 revision:</strong> the generating side and the consuming side (the data center) must have a close relationship, such as parent and subsidiary or a majority of directors seconded. The revised guidelines also require that you install, operate and maintain the generating equipment as your own (leasing it from others is generally not allowed), and that you do not pass the power on to tenants lacking a close relationship.</li>
+</ul>
+<p><strong>3. "Specified Supply" permission (supply to multiple sites within a group)</strong></p>
+<ul>
+<li>A generating company in the group can supply several group data centers without becoming a retail supplier, provided it obtains a Specified Supply permit from the METI Minister.</li>
+</ul>
+
+<h2>2. United States: Regulation and Business Structures (FERC and State Law)</h2>
+<p>Grid congestion has created waits of five to seven years for new interconnections. As a result, investors and tech companies increasingly connect plants directly to data centers through <strong>Behind-the-Meter (BTM) co-location</strong>.</p>
+<h3>(1) Federal regulation (FERC) and wholesale authorization</h3>
+<ul>
+<li><strong>EWG status and MBR authority:</strong> if the investment company owns a plant and sells power to a separate data center operator, it obtains Exempt Wholesale Generator (EWG) status and Market-Based Rate (MBR) authority from the Federal Energy Regulatory Commission (FERC).</li>
+<li><strong>Progress on co-location:</strong> for data centers drawing power directly from existing nuclear or gas plants, FERC in late 2025 ordered PJM, the largest U.S. grid operator, to establish clear rules allowing such co-located connections. The framework is evolving rapidly.</li>
+<li><strong>Tighter cost-allocation rules:</strong> in the second half of 2026, Congress has been debating and passing bills to make data centers, not households, bear the added grid and generation costs driven by their demand. Investment return models need to account for this.</li>
+</ul>
+<h3>(2) State regulation: retail monopolies under Public Utility Commissions (PUCs)</h3>
+<ul>
+<li>Many states, including regulated states such as Virginia and Ohio, grant local utilities an exclusive right to sell at retail.</li>
+<li>Running a line from your plant to another company's data center and selling power can therefore be deemed operating an unauthorized public utility, which may be illegal.</li>
+<li><strong>Workarounds:</strong> choose a fully competitive market such as Texas (ERCOT); have the investment company own both the plant and the data center (self-consumption model); or structure the arrangement as a lease of the generating equipment.</li>
+</ul>
+
+<h2>3. Permitting and Commercialization by Generation Technology</h2>
+<p>AI data centers need stable baseload power around the clock, from hundreds of megawatts to gigawatt scale. The key permitting issues differ by technology and country.</p>
+<div class="tw"><table>
+<tr><th>Technology</th><th>Features</th><th>Japan: permits and rules</th><th>U.S.: permits and rules</th></tr>
+<tr><th>Next-generation gas with CCUS (hydrogen co-firing, CO2 capture)</th><td>The most practical 24/7 source; relatively quick to build</td><td>Construction plan notification under the Electricity Business Act; environmental impact assessment (above certain sizes); High Pressure Gas Safety Act (hydrogen, CO2 storage)</td><td>Air permits from state environmental agencies; EPA emission standards; CO2 pipeline permits</td></tr>
+<tr><th>Small modular reactors (SMRs) and existing nuclear</th><td>The leading option for combining decarbonization with large capacity</td><td>Rigorous review and permits from the Nuclear Regulation Authority (NRA) under the Reactor Regulation Act; new construction is extremely difficult</td><td>Nuclear Regulatory Commission (NRC) design certification and Combined License (COL); BTM data centers at existing plants are moving first</td></tr>
+<tr><th>Enhanced geothermal systems (EGS)</th><td>Weather-independent, domestic baseload power</td><td>Hot Springs Act (drilling permits), Natural Parks Act, Forest Act, Electricity Business Act</td><td>Bureau of Land Management (BLM) leases and drilling permits (much western land is federal); state water agency permits</td></tr>
+<tr><th>Perovskite solar with grid-scale batteries</th><td>Uses building walls and idle land; batteries enable round-the-clock supply</td><td>Electricity Business Act (large batteries also count as generation business); Fire Service Act (hazardous materials rules); FIT/FIP certification</td><td>FERC interconnection procedures (including charge and discharge rules); state and local fire and zoning permits</td></tr>
+<tr><th>Fusion</th><td>Next-generation source targeting commercialization from the 2030s</td><td>A dedicated safety framework, separate from the fission reactor law, is being developed</td><td>The NRC has decided to regulate fusion under the lighter "byproduct material" framework rather than as fission reactors</td></tr>
+</table></div>
+
+<h2>Conclusion: The Best Approach for an Investment Company</h2>
+<p>When the top-level investment company takes the lead, the recommended model is:</p>
+<ol>
+<li><strong>Set up an infrastructure SPC</strong> under the investment company that owns the power plant, the data center building and the power receiving equipment together (co-location).</li>
+<li><strong>Lease to hyperscalers and others as "powered compute space"</strong> (colocation services).</li>
+</ol>
+<p>In both Japan and the U.S., this structure is the most likely to stay clear of retail electricity licensing while delivering the highest returns (power margin plus real estate and data center revenue).</p>
+<p><strong>To develop a more specific plan, could you tell us:</strong></p>
+<ul>
+<li><strong>Target location:</strong> a region in Japan or a particular U.S. state?</li>
+<li><strong>Operating model:</strong> will you run your own AI computing platform, or lease space to others?</li>
+<li><strong>Preferred power source and scale:</strong> gas or renewables in the tens of megawatts, or a large project of several hundred megawatts or more?</li>
+</ul>
+<p>With these details, we can propose a concrete corporate structure and permitting timeline.</p>
+</body>
+</html>

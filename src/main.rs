@@ -2470,6 +2470,12 @@ const AMP_LINK_HTML: &str = r#"<details id="amp-link" style="max-width:56rem;mar
 const HITACHI_VIDEOS_HTML: &str = include_str!("hitachi_videos.html");
 const LAWN_LINK_HTML: &str = r#"<details id="lawn-link" style="max-width:56rem;margin:.6rem auto;padding:.3rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.9;"><summary style="cursor:pointer;font-weight:bold;">🌱 安全性の高い雑草用ワイヤーソー・芝生の代わり / Weed wire saw and lawn alternatives</summary><ul style="margin:.3rem 0 .6rem;padding-left:1.4rem;"><li><a href="https://aruaru.tokyo/lawn#wire-saw">安全性の高い雑草用ワイヤーソー・雑草対策</a></li><li><a href="https://aruaru.tokyo/lawn#lawn-alternatives">芝生の代わり</a></li></ul></details>"#;
 
+/// 「投資会社TOPが発電所とAIデーターセンターを経営するには？」の英訳ページ。
+#[handler]
+fn ai_power_en() -> Html<&'static str> {
+    Html(include_str!("ai_power_en.html"))
+}
+
 /// 雑草対策・芝生の代わりの単独ページ(トップは折りたたんだリンクだけ)。
 #[handler]
 fn lawn_page() -> Html<String> {
@@ -2503,6 +2509,7 @@ async fn main() -> Result<(), std::io::Error> {
         .at("/smartphone-corner.html", get(smartphone_corner))
         .at("/smartphone", get(smartphone_page))
         .at("/lawn", get(lawn_page))
+        .at("/ai-power-en", get(ai_power_en))
         .at("/help", StaticFileEndpoint::new("static/help.html"))
         .at("/style.css", StaticFileEndpoint::new("static/style.css"))
         .at("/p", StaticFileEndpoint::new("static/p.html"))
