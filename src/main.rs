@@ -2476,6 +2476,12 @@ fn ai_power_en() -> Html<&'static str> {
     Html(include_str!("ai_power_en.html"))
 }
 
+/// 同じ記事の表付き日本語版。
+#[handler]
+fn ai_power_japan() -> Html<&'static str> {
+    Html(include_str!("ai_power_japan.html"))
+}
+
 /// 雑草対策・芝生の代わりの単独ページ(トップは折りたたんだリンクだけ)。
 #[handler]
 fn lawn_page() -> Html<String> {
@@ -2509,7 +2515,9 @@ async fn main() -> Result<(), std::io::Error> {
         .at("/smartphone-corner.html", get(smartphone_corner))
         .at("/smartphone", get(smartphone_page))
         .at("/lawn", get(lawn_page))
+        .at("/ai-power-english", get(ai_power_en))
         .at("/ai-power-en", get(ai_power_en))
+        .at("/ai-power-japan", get(ai_power_japan))
         .at("/help", StaticFileEndpoint::new("static/help.html"))
         .at("/style.css", StaticFileEndpoint::new("static/style.css"))
         .at("/p", StaticFileEndpoint::new("static/p.html"))
