@@ -180,10 +180,24 @@ const TOP_VIDEO_HTML: &str = r#"<p style="max-width:960px;margin:1rem auto .8rem
 const SITE_SEARCH_HTML: &str = include_str!("site_search.html");
 const YF23_VIDEOS_HTML: &str = include_str!("yf23_videos.html");
 const GITHUB_LINE_HTML: &str = r#"<p id="github-line" style="margin:0;padding:.45rem .8rem;text-align:center;font-weight:bold;border-bottom:1px solid rgba(128,128,128,.5);"><a href="https://github.com/aon-co-jp" target="_blank" rel="noopener noreferrer">GitHub: https://github.com/aon-co-jp</a></p>"#;
-/// トップ上部の掲示(特許草案)。本文はリポジトリに置かず公開用ファイルから読む(消せば非表示)。
+/// トップの特許(草案2種類)は、全文ではなくリンクを折りたたんで出す。公開ファイルを消せばそのリンクも消える。
 fn patent_top_html() -> String {
-    std::fs::read_to_string("/var/www/audiocafe.tokyo/manual/cnf-patent/top.html").unwrap_or_default()
+    const DIR: &str = "/var/www/audiocafe.tokyo/manual/cnf-patent";
+    const URL: &str = "https://audiocafe.tokyo/manual/cnf-patent";
+    let items: String = [
+        ("ja.html", "en.html", "特許出願の草案 パート1"),
+        ("part2-ja.html", "part2-en.html", "特許出願の草案 パート2"),
+    ]
+    .iter()
+    .filter(|(ja, _, _)| std::path::Path::new(DIR).join(ja).exists())
+    .map(|(ja, en, name)| format!(r#"<li><a href="{URL}/{ja}">{name}(日本語)</a> / <a href="{URL}/{en}">English</a></li>"#))
+    .collect();
+    if items.is_empty() {
+        return String::new();
+    }
+    format!(r#"<details id="patent-links" style="max-width:56rem;margin:.6rem auto;padding:.3rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.9;"><summary style="cursor:pointer;font-weight:bold;">📄 特許出願の草案(2種類・未出願)/ Patent drafts</summary><p style="margin:.3rem 0;">CNF(セルロースナノファイバー)複合建材と、耐雷構造を備えた輸送機器用複合構造体</p><ul style="margin:.3rem 0 .6rem;padding-left:1.4rem;">{items}</ul></details>"#)
 }
+const SMARTPHONE_LINK_HTML: &str = r#"<details id="smartphone-link" style="max-width:56rem;margin:.6rem auto;padding:.3rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.9;"><summary style="cursor:pointer;font-weight:bold;">📱 スマホ特集 / Smartphone picks</summary><p style="margin:.3rem 0 .6rem;"><a href="https://aruaru.tokyo/smartphone">2026年10月 スマホ紹介(楽天モバイル)を見る / October 2026 Smartphone Picks (Rakuten Mobile)</a></p></details>"#;
 const EASYWEB_LINE_HTML: &str = r#"<p id="easy-web-line" style="margin:0;padding:.45rem .8rem;text-align:center;font-size:.95rem;border-bottom:1px solid rgba(128,128,128,.5);"><a href="https://easy-web.tokyo/" style="font-weight:bold;">🛠 作ったツールの紹介 / Tools we build: MFastAPI・RMojo・2FastAPI ほか → easy-web.tokyo</a></p>"#;
 
 const SMARTPHONE_CORNER_HTML: &str = r#"<div class="pixel-intro">
@@ -1685,30 +1699,12 @@ async fn top(Query(q): Query<TopQuery>) -> Html<String> {
 {SITE_SEARCH_HTML}
 {GITHUB_LINE_HTML}
 {patent_html}
+{SMARTPHONE_LINK_HTML}
+{LAWN_LINK_HTML}
 {YF23_VIDEOS_HTML}
 {EASYWEB_LINE_HTML}
 <main>
-{SMARTPHONE_CORNER_HTML}
-<section class="lawn-top" style="max-width:56rem;margin:1rem auto;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;font-size:1.1rem;"><style>.lawn-top table{{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}}.lawn-top th,.lawn-top td{{border:1px solid rgba(128,128,128,.5);padding:.35rem .5rem;text-align:center}}.lawn-top th{{background:rgba(120,160,100,.25)}}.lawn-top .tw{{overflow-x:auto}}</style>
-<div style="margin:0 0 1rem;font-size:1.1rem;">
-<p style="margin:0 0 .6rem;"><strong>安全性の高い雑草用ワイヤーソー</strong><br><a href="https://www.youtube.com/results?search_query=%E5%AE%89%E5%85%A8%E6%80%A7%E3%81%AE%E9%AB%98%E3%81%84%E9%9B%91%E8%8D%89%E7%94%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%82%BD%E3%83%BC" target="_blank" rel="noopener noreferrer">YouTubeで検索</a></p>
-<p style="margin:0 0 .6rem;"><strong>雑草除去　熱湯　ケルヒャー</strong><br>雑草は熱湯で除去した方が除草剤より一般的に長く雑草は生えて来ない様です。<br><a href="https://www.youtube.com/results?search_query=%E9%9B%91%E8%8D%89%E9%99%A4%E5%8E%BB%E3%80%80%E7%86%B1%E6%B9%AF%E3%80%80%E3%82%B1%E3%83%AB%E3%83%92%E3%83%A3%E3%83%BC" target="_blank" rel="noopener noreferrer">YouTubeで検索</a></p>
-<p style="margin:0;"><strong>自然由来の素材　セルロースナノファイバーで雑草を抑制する実験　富士市と日本製紙が共同実施　静岡</strong><br><a href="https://www.youtube.com/watch?v=5bWEtmNw488" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5bWEtmNw488</a></p>
-</div>
-<h2 style="font-size:1.3rem;margin:0 0 .5rem;">雑草対策</h2>
-<p style="margin:0 0 .6rem;">雑草は、熱湯をケルヒャー(高圧洗浄機の温水)で除草したり、金属の刃ではなくワイヤー(針金・ナイロンコード)の刃で刈るべきです。</p>
-<p style="margin:0 0 .3rem;"><strong>熱湯での除草:</strong> 薬剤を使わず子どもやペットがいる場所でも安心、低コスト。ただし根まで枯れにくく、土中の微生物への影響や火傷、コンクリートのヒビに注意。コンクリートの隙間・砂利道向き。</p>
-<p style="margin:0 0 .6rem;"><strong>ワイヤー(ナイロンコード)の刃:</strong> 石やフェンスに当たっても刃が欠けず跳ね返りが少なく安全で、キワ刈りに向く。ただし草や小石が飛び散るため防護メガネが必須、太い茎や笹は不向きで、コードは消耗します。塀のキワ・石の多い場所向き。広い場所や太い雑草は金属刃(チップソー)が効率的。</p>
-<h2 style="font-size:1.3rem;margin:1rem 0 .5rem;">芝生の代わり2</h2>
-<p style="margin:0 0 .6rem;">芝生の代わりとして、夏は、グリーン以外は、日照りと雑草と踏みつけに強いトールフェスク。グリーンは夏の日照りと踏みつけに強く芝目が細かいバミューダティフトン、高麗芝、野芝(日本芝)。冬は、グリーン以外は、日照りと冬の乾燥と踏みつけに強いトールフェスク。グリーンは、ケンタッキーブルーグラスなども御座います。</p>
-<p style="margin:0 0 .6rem;">夏に強い暖地型(ティフトン・高麗芝など)は冬に休眠して茶色くなるため、秋に寒地型(ケンタッキーブルーグラス・ペレニアルライグラス等)の種をまくウィンターオーバーシードで一年中緑を保てます。グリーン用は低く密に、それ以外は少し長めに刈ると、それぞれの耐久性と美しさが引き出されます。</p>
-<h2 style="font-size:1.3rem;margin:1rem 0 .5rem;">芝生の代わり1</h2>
-<p style="margin:0;font-weight:700;">ロンギカウリスタイムとクラピアの比較</p>
-<div class="tw"><table><tr><th>評価項目</th><th>ロンギカウリスタイム</th><th>クラピア</th><th>備考・解説</th></tr><tr><td>根が深い</td><td>△</td><td>◎</td><td>クラピアは地中深くまで根を張るため抜群に強固です。タイムは匍匐して広がりますが、根は浅めです。</td></tr><tr><td>枯れにくい</td><td>○</td><td>○</td><td>両者ともに非常に強健な植物ですが、過酷な環境により一時的に見た目が悪くなることはあります。</td></tr><tr><td>冬の乾燥に強い</td><td>◎</td><td>○</td><td>ロンギカウリスタイムは乾燥した地中海沿岸原産のため、冬の乾燥に非常に強いです。</td></tr><tr><td>雑草に強い(緻密性)</td><td>○</td><td>◎</td><td>クラピアの緻密さは圧倒的で、隙間なく地面を覆い雑草を強く抑制します。タイムも広がれば抑制します。</td></tr><tr><td>踏みつけに強い</td><td>△</td><td>◎</td><td>クラピアは踏まれるほど緻密に低く育ちます。タイムは多少の踏みつけには耐えますが、頻繁な歩行にはやや弱いです。</td></tr><tr><td>きめ細かく隙間なく生える</td><td>○</td><td>◎</td><td>クラピアは非常に葉が小さく、密度の高いグリーンカーペットを作ります。タイムは少しふんわりと立ち上がります。</td></tr><tr><td>冬でも紅葉しない(常緑)</td><td>◎</td><td>×</td><td>最大の相違点です。ロンギカウリスタイムは冬も緑を保ちます(寒冷地では茶色くなることも)。クラピアは冬に必ず紅葉・冬枯れして茶色くなります。</td></tr></table></div>
-<p style="margin:1rem 0 0;font-weight:700;">種類別の比較</p>
-<div class="tw"><table><tr><th>種類</th><th>夏の暑さ</th><th>日照り</th><th>冬の乾燥</th><th>きめ細かさ・雑草</th><th>踏みつけ</th><th>緑・飛び石</th><th>夏の緑</th><th>冬の緑</th></tr><tr><td>トールフェスク</td><td>○</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td>△</td><td>○</td><td>◎</td></tr><tr><td>ケンタッキーブルーグラス</td><td>△〜×</td><td>△</td><td>○</td><td>◎</td><td>◎</td><td>△</td><td>△</td><td>○</td></tr><tr><td>ロンギカウリスタイム</td><td>△</td><td>◎</td><td>◎</td><td>○</td><td>△</td><td>◎</td><td>○</td><td>◎</td></tr><tr><td>クラピア</td><td>◎</td><td>◎</td><td>△</td><td>◎(夏)</td><td>△〜○</td><td>○</td><td>◎</td><td>×(休眠)</td></tr><tr><td>高麗芝・野芝(日本芝)</td><td>◎</td><td>◎</td><td>△</td><td>○</td><td>◎</td><td>△</td><td>◎</td><td>×(休眠)</td></tr><tr><td>バミューダ・ティフトン</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td>◎(最強)</td><td>△</td><td>◎</td><td>×</td></tr><tr><td>タマリュウ(ジャノヒゲ)</td><td>○</td><td>○</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td>◎</td><td>◎</td></tr><tr><td>ホワイトクローバー</td><td>△</td><td>△</td><td>○</td><td>○</td><td>○</td><td>○</td><td>◎</td><td>○</td></tr><tr><td>セダム類</td><td>◎</td><td>◎</td><td>○</td><td>○</td><td>×</td><td>◎</td><td>◎</td><td>○</td></tr><tr><td>ディコンドラ(アオイゴケ)</td><td>○</td><td>△</td><td>○</td><td>◎</td><td>△</td><td>◎</td><td>◎</td><td>○</td></tr></table></div>
-<p style="margin:0;">◎強い/○普通/△やや弱い/×弱い(目安、関東〜西日本の平地想定)</p>
-</section>
+
 <section class="top-minkan" style="max-width:42rem;margin:1rem auto;text-align:center;">
 <p style="font-size:1.2rem;margin:1rem 0;">民間ガン治療法<br><br>ボランティア情報<br><br><a href="https://ameblo.jp/www-aon/entry-12981774738.html" target="_blank" rel="noopener noreferrer">https://ameblo.jp/www-aon/entry-12981774738.html</a><br><a href="https://ameblo.jp/www-aon/entry-12984460080.html" target="_blank" rel="noopener noreferrer">https://ameblo.jp/www-aon/entry-12984460080.html</a></p>
 </section>
@@ -2448,6 +2444,44 @@ async fn rpc_tokoro_unlock(req: &poem::Request, body: poem::Body) -> poem::Respo
     connect_ok(serde_json::json!({ "token": token }))
 }
 
+const LAWN_HTML: &str = r#"<section class="lawn-top" style="max-width:56rem;margin:1rem auto;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;font-size:1.1rem;"><style>.lawn-top table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}.lawn-top th,.lawn-top td{border:1px solid rgba(128,128,128,.5);padding:.35rem .5rem;text-align:center}.lawn-top th{background:rgba(120,160,100,.25)}.lawn-top .tw{overflow-x:auto}</style>
+<div style="margin:0 0 1rem;font-size:1.1rem;">
+<a id="wire-saw"></a><p style="margin:0 0 .6rem;"><strong>安全性の高い雑草用ワイヤーソー</strong><br><a href="https://www.youtube.com/results?search_query=%E5%AE%89%E5%85%A8%E6%80%A7%E3%81%AE%E9%AB%98%E3%81%84%E9%9B%91%E8%8D%89%E7%94%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%82%BD%E3%83%BC" target="_blank" rel="noopener noreferrer">YouTubeで検索</a></p>
+<p style="margin:0 0 .6rem;"><strong>雑草除去　熱湯　ケルヒャー</strong><br>雑草は熱湯で除去した方が除草剤より一般的に長く雑草は生えて来ない様です。<br><a href="https://www.youtube.com/results?search_query=%E9%9B%91%E8%8D%89%E9%99%A4%E5%8E%BB%E3%80%80%E7%86%B1%E6%B9%AF%E3%80%80%E3%82%B1%E3%83%AB%E3%83%92%E3%83%A3%E3%83%BC" target="_blank" rel="noopener noreferrer">YouTubeで検索</a></p>
+<p style="margin:0;"><strong>自然由来の素材　セルロースナノファイバーで雑草を抑制する実験　富士市と日本製紙が共同実施　静岡</strong><br><a href="https://www.youtube.com/watch?v=5bWEtmNw488" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=5bWEtmNw488</a></p>
+</div>
+<h2 style="font-size:1.3rem;margin:0 0 .5rem;">雑草対策</h2>
+<p style="margin:0 0 .6rem;">雑草は、熱湯をケルヒャー(高圧洗浄機の温水)で除草したり、金属の刃ではなくワイヤー(針金・ナイロンコード)の刃で刈るべきです。</p>
+<p style="margin:0 0 .3rem;"><strong>熱湯での除草:</strong> 薬剤を使わず子どもやペットがいる場所でも安心、低コスト。ただし根まで枯れにくく、土中の微生物への影響や火傷、コンクリートのヒビに注意。コンクリートの隙間・砂利道向き。</p>
+<p style="margin:0 0 .6rem;"><strong>ワイヤー(ナイロンコード)の刃:</strong> 石やフェンスに当たっても刃が欠けず跳ね返りが少なく安全で、キワ刈りに向く。ただし草や小石が飛び散るため防護メガネが必須、太い茎や笹は不向きで、コードは消耗します。塀のキワ・石の多い場所向き。広い場所や太い雑草は金属刃(チップソー)が効率的。</p>
+<a id="lawn-alternatives"></a><h2 style="font-size:1.3rem;margin:1rem 0 .5rem;">芝生の代わり2</h2>
+<p style="margin:0 0 .6rem;">芝生の代わりとして、夏は、グリーン以外は、日照りと雑草と踏みつけに強いトールフェスク。グリーンは夏の日照りと踏みつけに強く芝目が細かいバミューダティフトン、高麗芝、野芝(日本芝)。冬は、グリーン以外は、日照りと冬の乾燥と踏みつけに強いトールフェスク。グリーンは、ケンタッキーブルーグラスなども御座います。</p>
+<p style="margin:0 0 .6rem;">夏に強い暖地型(ティフトン・高麗芝など)は冬に休眠して茶色くなるため、秋に寒地型(ケンタッキーブルーグラス・ペレニアルライグラス等)の種をまくウィンターオーバーシードで一年中緑を保てます。グリーン用は低く密に、それ以外は少し長めに刈ると、それぞれの耐久性と美しさが引き出されます。</p>
+<h2 style="font-size:1.3rem;margin:1rem 0 .5rem;">芝生の代わり1</h2>
+<p style="margin:0;font-weight:700;">ロンギカウリスタイムとクラピアの比較</p>
+<div class="tw"><table><tr><th>評価項目</th><th>ロンギカウリスタイム</th><th>クラピア</th><th>備考・解説</th></tr><tr><td>根が深い</td><td>△</td><td>◎</td><td>クラピアは地中深くまで根を張るため抜群に強固です。タイムは匍匐して広がりますが、根は浅めです。</td></tr><tr><td>枯れにくい</td><td>○</td><td>○</td><td>両者ともに非常に強健な植物ですが、過酷な環境により一時的に見た目が悪くなることはあります。</td></tr><tr><td>冬の乾燥に強い</td><td>◎</td><td>○</td><td>ロンギカウリスタイムは乾燥した地中海沿岸原産のため、冬の乾燥に非常に強いです。</td></tr><tr><td>雑草に強い(緻密性)</td><td>○</td><td>◎</td><td>クラピアの緻密さは圧倒的で、隙間なく地面を覆い雑草を強く抑制します。タイムも広がれば抑制します。</td></tr><tr><td>踏みつけに強い</td><td>△</td><td>◎</td><td>クラピアは踏まれるほど緻密に低く育ちます。タイムは多少の踏みつけには耐えますが、頻繁な歩行にはやや弱いです。</td></tr><tr><td>きめ細かく隙間なく生える</td><td>○</td><td>◎</td><td>クラピアは非常に葉が小さく、密度の高いグリーンカーペットを作ります。タイムは少しふんわりと立ち上がります。</td></tr><tr><td>冬でも紅葉しない(常緑)</td><td>◎</td><td>×</td><td>最大の相違点です。ロンギカウリスタイムは冬も緑を保ちます(寒冷地では茶色くなることも)。クラピアは冬に必ず紅葉・冬枯れして茶色くなります。</td></tr></table></div>
+<p style="margin:1rem 0 0;font-weight:700;">種類別の比較</p>
+<div class="tw"><table><tr><th>種類</th><th>夏の暑さ</th><th>日照り</th><th>冬の乾燥</th><th>きめ細かさ・雑草</th><th>踏みつけ</th><th>緑・飛び石</th><th>夏の緑</th><th>冬の緑</th></tr><tr><td>トールフェスク</td><td>○</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td>△</td><td>○</td><td>◎</td></tr><tr><td>ケンタッキーブルーグラス</td><td>△〜×</td><td>△</td><td>○</td><td>◎</td><td>◎</td><td>△</td><td>△</td><td>○</td></tr><tr><td>ロンギカウリスタイム</td><td>△</td><td>◎</td><td>◎</td><td>○</td><td>△</td><td>◎</td><td>○</td><td>◎</td></tr><tr><td>クラピア</td><td>◎</td><td>◎</td><td>△</td><td>◎(夏)</td><td>△〜○</td><td>○</td><td>◎</td><td>×(休眠)</td></tr><tr><td>高麗芝・野芝(日本芝)</td><td>◎</td><td>◎</td><td>△</td><td>○</td><td>◎</td><td>△</td><td>◎</td><td>×(休眠)</td></tr><tr><td>バミューダ・ティフトン</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td>◎(最強)</td><td>△</td><td>◎</td><td>×</td></tr><tr><td>タマリュウ(ジャノヒゲ)</td><td>○</td><td>○</td><td>◎</td><td>◎</td><td>△</td><td>◎</td><td>◎</td><td>◎</td></tr><tr><td>ホワイトクローバー</td><td>△</td><td>△</td><td>○</td><td>○</td><td>○</td><td>○</td><td>◎</td><td>○</td></tr><tr><td>セダム類</td><td>◎</td><td>◎</td><td>○</td><td>○</td><td>×</td><td>◎</td><td>◎</td><td>○</td></tr><tr><td>ディコンドラ(アオイゴケ)</td><td>○</td><td>△</td><td>○</td><td>◎</td><td>△</td><td>◎</td><td>◎</td><td>○</td></tr></table></div>
+<p style="margin:0;">◎強い/○普通/△やや弱い/×弱い(目安、関東〜西日本の平地想定)</p>
+</section>"#;
+const LAWN_LINK_HTML: &str = r#"<details id="lawn-link" style="max-width:56rem;margin:.6rem auto;padding:.3rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.9;"><summary style="cursor:pointer;font-weight:bold;">🌱 安全性の高い雑草用ワイヤーソー・芝生の代わり / Weed wire saw and lawn alternatives</summary><ul style="margin:.3rem 0 .6rem;padding-left:1.4rem;"><li><a href="https://aruaru.tokyo/lawn#wire-saw">安全性の高い雑草用ワイヤーソー・雑草対策</a></li><li><a href="https://aruaru.tokyo/lawn#lawn-alternatives">芝生の代わり</a></li></ul></details>"#;
+
+/// 雑草対策・芝生の代わりの単独ページ(トップは折りたたんだリンクだけ)。
+#[handler]
+fn lawn_page() -> Html<String> {
+    Html(format!(
+        r#"<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>雑草対策・芝生の代わり | aruaru.tokyo</title><link rel="stylesheet" href="/style.css"></head><body><p style="text-align:center;"><a href="/">aruaru.tokyo トップへ / Home</a></p><main>{LAWN_HTML}</main></body></html>"#
+    ))
+}
+
+/// スマホ特集の単独ページ(トップは折りたたんだリンクだけ)。
+#[handler]
+fn smartphone_page() -> Html<String> {
+    Html(format!(
+        r#"<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>スマホ特集 | aruaru.tokyo</title><link rel="stylesheet" href="/style.css"></head><body><p style="text-align:center;"><a href="/">aruaru.tokyo トップへ / Home</a></p><main>{SMARTPHONE_CORNER_HTML}</main></body></html>"#
+    ))
+}
+
 /// スマホ紹介コーナーの断片HTML(静的配信)。audiocafe.tokyoが定期的に取り込み、
 /// aruaru.tokyoを編集すると自動で連動して反映される(2026-11-16、ユーザー指示)。
 #[handler]
@@ -2463,6 +2497,8 @@ async fn main() -> Result<(), std::io::Error> {
         .at("/", get(top))
         .at("/healthz", get(healthz))
         .at("/smartphone-corner.html", get(smartphone_corner))
+        .at("/smartphone", get(smartphone_page))
+        .at("/lawn", get(lawn_page))
         .at("/help", StaticFileEndpoint::new("static/help.html"))
         .at("/style.css", StaticFileEndpoint::new("static/style.css"))
         .at("/p", StaticFileEndpoint::new("static/p.html"))
