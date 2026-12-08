@@ -347,12 +347,12 @@ pub const PROJECTS: &[Project] = &[
         role_ja: "RustクレートのCargo.tomlメタデータからREADME.mdを自動生成するCLIツール(crates.io公開)。",
     },
     Project {
-        name: "RS-JSON",
-        repo: "aon-co-jp/RS-JSON",
+        name: "RJSON",
+        repo: "aon-co-jp/RJSON",
         has_readme: true,
         has_porting: true,
         has_claude: true,
-        role_ja: "RustのJSON処理ライブラリ。寛容モード(JSON5風)・厳密モード・部分抽出に加え、信頼できない入力向けの安全モードparse_secure(サイズ・深さ上限、重複キー拒否)と、速い値の型で読むparse_secure_sonic(fast機能、実測でserde_jsonの約2.4倍速い)を提供。旧sonic-rs(評価記録)を統合済み。型付き読み書きfast::from_str等と、RS-JSON<->JSON変換(最大約7倍速い)も提供。",
+        role_ja: "RustのJSON処理ライブラリ。寛容モード(JSON5風)・厳密モード・部分抽出に加え、信頼できない入力向けの安全モードparse_secure(サイズ・深さ上限、重複キー拒否)と、速い値の型で読むparse_secure_sonic(fast機能、実測でserde_jsonの約2.4倍速い)を提供。旧sonic-rs(評価記録)を統合済み。型付き読み書きfast::from_str等と、RJSON<->JSON変換(最大約7倍速い)も提供。",
     },
     Project {
         name: "rs-dpiAwareness",
