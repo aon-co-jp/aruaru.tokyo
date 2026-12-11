@@ -17,8 +17,8 @@ version = "0.1.0"
 dependencies = [
  "poem",
  "pulldown-cmark",
- "rand",
  "reqwest",
+ "rstd-rand",
  "serde",
  "serde_json",
  "tokio",
@@ -1144,6 +1144,19 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "rstd-crypto"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#b19cbce3dfdff34193fb566a51e2e774baffbb55"
+
+[[package]]
+name = "rstd-rand"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RStd#b19cbce3dfdff34193fb566a51e2e774baffbb55"
+dependencies = [
+ "rstd-crypto",
 ]
 
 [[package]]
