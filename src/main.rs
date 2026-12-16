@@ -136,7 +136,8 @@ const TOP_VIDEO_HTML: &str = r#"<p style="max-width:960px;margin:1rem auto .8rem
 <p style="margin:1rem 0 0;font-size:.95rem;">転載元: <a href="https://withcode.tech/media/freelance-engineer-survive-ai-era/" target="_blank" rel="noopener noreferrer" style="color:#3b5bdb;">https://withcode.tech/media/freelance-engineer-survive-ai-era/</a></p>
 </div>
 <div style="max-width:960px;margin:0 auto 1.4rem;padding:1rem 1.2rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;font-size:1.05rem;">
-<p style="margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid rgba(128,128,128,.6);">CLAUDEでASICや組み込みアプリやデバイスドライバ開発はC++やRustで可能ですか?</p>
+<details lang="ja">
+<summary style="cursor:pointer;font-weight:700;margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid rgba(128,128,128,.6);">CLAUDEでASICや組み込みアプリやデバイスドライバ開発はC++やRustで可能ですか?</summary>
 <p style="margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid rgba(128,128,128,.6);">スマホアプリやWEBサイトも、HTML5やCSS3やTypeScriptやNode.jsやRestAPIなどを不使用で、Rust+RPoemなどで開発するには、ClaudeにRustやRPoemやPoemなどの公式URLやGitHubやBlogなどのURLを提示して必要に応じて読んで参考にしてもらいながら、README・CLAUDE・PORTINGなどのファイルを定期的に読み書きしてもらいながら開発していった方が歩留まりが少ないようですが、いかがですか?</p>
 <p style="margin:0 0 .7rem;">RPoem の GitHub 公式リポジトリの README・PORTING・CLAUDE などを読んだうえでの回答です。</p>
 <p style="margin:0 0 .7rem;">RPoem は、GraphQL COSMOでREST API を不要として、Poem と Tauri の互換機能を Rust で一から自作したものです。管理画面は TypeScript・Node.js を使わず、Rust から WebAssembly で作っています。</p>
@@ -153,8 +154,10 @@ const TOP_VIDEO_HTML: &str = r#"<p style="max-width:960px;margin:1rem auto .8rem
 <ul style="margin:0 0 .8rem;padding-left:1.4rem;"><li style="margin:.3rem 0;">TypeScript・Node.js: 管理画面は Rust から WebAssembly を作って動かしており、資料に不使用と明記されています。</li><li style="margin:.3rem 0;">REST API: 不使用です。RPoem は REST を不要にするための WunderGraph COSMO 互換で、アプリの API は GraphQL にまとめます。</li><li style="margin:.3rem 0;">HTML5・CSS3: ブラウザの表示の土台は HTML と CSS のままです。WebAssembly も HTML から読み込む構成です。「使わない」のではなく「自分では書かない」が正確です。</li><li style="margin:.3rem 0;">サーバー側: Rust+RPoem だけで作れます。</li><li style="margin:.3rem 0;">スマホ: docs/tauri-parity.md の目標は「iOS/Android を単一コードベースで」です。android/ のフォルダはありますが、iOS まで実機で完成しているかは、読んだ範囲では確認できませんでした。配布の手続きは各OS(署名、ストア)に従う必要があります。</li></ul>
 <p style="margin:1.1rem 0 .4rem;font-size:1.2rem;font-weight:700;">お勧め</p>
 <p style="margin:0 0 .7rem;">RPoem は汎用ロジックを共有部品にする方針と、README・CLAUDE・PORTING の運用をそのまま続けるのがよいです。画面の見た目だけは、HTML5+CSS3 で書く方が安定します(上のスライドも HTML5+CSS3 で作っています)。</p>
-<div lang="en" style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,.4);">
-<p style="margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid rgba(128,128,128,.6);">Can Claude develop ASICs, embedded apps and device drivers in C++ or Rust?</p>
+<p style="margin:1rem 0 0;font-size:.95rem;">リソース元 / Sources: <a href="https://github.com/aon-co-jp/RPoem" target="_blank" rel="noopener noreferrer">RPoem リポジトリ / repository</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/PORTING.md" target="_blank" rel="noopener noreferrer">PORTING.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/docs/poem-parity.md" target="_blank" rel="noopener noreferrer">docs/poem-parity.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/docs/tauri-parity.md" target="_blank" rel="noopener noreferrer">docs/tauri-parity.md</a> ・ <a href="https://wundergraph.com/cosmo" target="_blank" rel="noopener noreferrer">WunderGraph COSMO 公式 / official</a> ・ <a href="https://cosmo.wundergraph.com/onboarding/1" target="_blank" rel="noopener noreferrer">COSMO onboarding</a> ・ <a href="https://github.com/wundergraph/cosmo" target="_blank" rel="noopener noreferrer">wundergraph/cosmo (GitHub)</a></p>
+</details>
+<details lang="en" style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,.4);">
+<summary style="cursor:pointer;font-weight:700;margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid rgba(128,128,128,.6);">Can Claude develop ASICs, embedded apps and device drivers in C++ or Rust?</summary>
 <p style="margin:0 0 .7rem;padding-left:.8rem;border-left:3px solid rgba(128,128,128,.6);">To build smartphone apps and websites in Rust + RPoem without HTML5, CSS3, TypeScript, Node.js or REST APIs, it seems the yield is better if I give Claude the official URLs, GitHub and blog URLs of Rust, RPoem and Poem to read as needed, and have it regularly read and write files such as README, CLAUDE and PORTING while developing. What do you think?</p>
 <p style="margin:0 0 .7rem;">This answer is based on reading the README, PORTING and CLAUDE files in the official RPoem GitHub repository.</p>
 <p style="margin:0 0 .7rem;">RPoem is a Rust platform that makes REST APIs unnecessary through GraphQL COSMO, with compatible Poem and Tauri functionality built from scratch in Rust. Its admin UI uses neither TypeScript nor Node.js; it is built in Rust and compiled to WebAssembly.</p>
@@ -171,8 +174,8 @@ const TOP_VIDEO_HTML: &str = r#"<p style="max-width:960px;margin:1rem auto .8rem
 <ul style="margin:0 0 .8rem;padding-left:1.4rem;"><li style="margin:.3rem 0;">TypeScript and Node.js: the admin UI is built in Rust and compiled to WebAssembly, and the documents explicitly say they are not used.</li><li style="margin:.3rem 0;">REST API: not used. RPoem is compatible with WunderGraph COSMO, which makes REST unnecessary, and the app's API is consolidated into GraphQL.</li><li style="margin:.3rem 0;">HTML5 and CSS3: the foundation of browser display remains HTML and CSS, and WebAssembly is also loaded from HTML. "Not written by hand" is more accurate than "not used".</li><li style="margin:.3rem 0;">Server side: it can be built with Rust + RPoem alone.</li><li style="margin:.3rem 0;">Smartphones: the goal in docs/tauri-parity.md is "iOS/Android from a single codebase". An android/ folder exists, but from what I read I could not confirm that iOS is complete on real devices. Distribution must follow each OS's process (signing, stores).</li></ul>
 <p style="margin:1.1rem 0 .4rem;font-size:1.2rem;font-weight:700;">Recommendation</p>
 <p style="margin:0 0 .7rem;">Keep to the policy of making general-purpose logic a shared component in RPoem, and keep the README, CLAUDE and PORTING workflow as it is. Only the visual appearance is more stable written in HTML5 + CSS3 (the slides above are also made with HTML5 + CSS3).</p>
-</div>
 <p style="margin:1rem 0 0;font-size:.95rem;">リソース元 / Sources: <a href="https://github.com/aon-co-jp/RPoem" target="_blank" rel="noopener noreferrer">RPoem リポジトリ / repository</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/PORTING.md" target="_blank" rel="noopener noreferrer">PORTING.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/docs/poem-parity.md" target="_blank" rel="noopener noreferrer">docs/poem-parity.md</a> ・ <a href="https://github.com/aon-co-jp/RPoem/blob/main/docs/tauri-parity.md" target="_blank" rel="noopener noreferrer">docs/tauri-parity.md</a> ・ <a href="https://wundergraph.com/cosmo" target="_blank" rel="noopener noreferrer">WunderGraph COSMO 公式 / official</a> ・ <a href="https://cosmo.wundergraph.com/onboarding/1" target="_blank" rel="noopener noreferrer">COSMO onboarding</a> ・ <a href="https://github.com/wundergraph/cosmo" target="_blank" rel="noopener noreferrer">wundergraph/cosmo (GitHub)</a></p>
+</details>
 </div>
 "#;
 
@@ -370,12 +373,19 @@ const TOP_VIDEO_REST_HTML: &str = r#"<section class="top-news" style="max-width:
 <div style="position:relative;width:100%;aspect-ratio:9/16;background:#000;border-radius:8px;overflow:hidden;">
 <button type="button" aria-label="動画を再生 / Play video" style="all:unset;position:absolute;inset:0;cursor:pointer;" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/FiW4F_XqHdc?autoplay=1&amp;playsinline=1&amp;rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='ポーランド美女が一番嬉しかった瞬間？';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';this.replaceWith(f)"><img src="https://i.ytimg.com/vi/FiW4F_XqHdc/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FiW4F_XqHdc/hqdefault.jpg'" alt="ポーランド美女が一番嬉しかった瞬間？" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:30px;line-height:64px;text-align:center;">▶</span></button>
 </div>
+<p style="margin:.6rem 0 0;"><a href="https://www.facebook.com/reel/1481371233401760?locale=ja_JP" target="_blank" rel="noopener noreferrer">Facebook バックアップ / Facebook Backup</a></p>
 </div>
 <div style="max-width:640px;margin:0 auto 1.4rem;">
 <p style="font-size:1.2rem;font-weight:700;margin:0 0 .6rem;"><a href="https://www.youtube.com/watch?v=mitYwJ83TaE" target="_blank" rel="noopener noreferrer">不朽の名作 - カウボーイビバップOP | カウボーイビバップ | Netflix Japan</a></p>
 <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;">
 <button type="button" aria-label="動画を再生 / Play video" style="all:unset;position:absolute;inset:0;cursor:pointer;" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/mitYwJ83TaE?autoplay=1&amp;playsinline=1&amp;rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='不朽の名作 - カウボーイビバップOP | カウボーイビバップ | Netflix Japan';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';this.replaceWith(f)"><img src="https://i.ytimg.com/vi/mitYwJ83TaE/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace(/maxres/,'hq')" alt="不朽の名作 - カウボーイビバップOP | カウボーイビバップ | Netflix Japan" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:30px;line-height:64px;text-align:center;">▶</span></button>
 </div>
+<p style="margin:.6rem 0;overflow-wrap:anywhere;"><a href="https://www.facebook.com/reel/2184865172236917?locale=ja_JP" target="_blank" rel="noopener noreferrer">https://www.facebook.com/reel/2184865172236917?locale=ja_JP</a></p>
+<details ontoggle="if(!this.open)this.querySelector('video').pause()">
+<summary style="cursor:pointer;overflow-wrap:anywhere;text-decoration:underline;" onclick="if(!this.parentElement.open)this.nextElementSibling.play().catch(()=>{})">https://aruaru.tokyo/video/cowboy-bebop-op.mp4</summary>
+<video controls playsinline preload="none" aria-label="カウボーイビバップOP | Netflix Japan" style="display:block;width:100%;height:auto;margin-top:.6rem;" src="https://aruaru.tokyo/video/cowboy-bebop-op.mp4" onerror="this.nextElementSibling.hidden=false"></video>
+<p hidden>動画を読み込めませんでした。上のYouTubeまたはFacebookのリンクをご利用ください。</p>
+</details>
 </div>
 <div style="max-width:640px;margin:0 auto 1.4rem;">
 <p style="font-size:1.2rem;font-weight:700;margin:0 0 .6rem;"><a href="https://www.youtube.com/watch?v=HDQL_r-FGBM" target="_blank" rel="noopener noreferrer">【ルパン三世カリオストロの城】炎のたからもの【高音質】</a></p>
@@ -383,7 +393,7 @@ const TOP_VIDEO_REST_HTML: &str = r#"<section class="top-news" style="max-width:
 <button type="button" aria-label="動画を再生 / Play video" style="all:unset;position:absolute;inset:0;cursor:pointer;" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/HDQL_r-FGBM?autoplay=1&amp;playsinline=1&amp;rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='【ルパン三世カリオストロの城】炎のたからもの【高音質】';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';this.replaceWith(f)"><img src="https://i.ytimg.com/vi/HDQL_r-FGBM/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace(/maxres/,'hq')" alt="【ルパン三世カリオストロの城】炎のたからもの【高音質】" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:30px;line-height:64px;text-align:center;">▶</span></button>
 </div>
 </div>
-<details open style="max-width:960px;margin:0 auto 1.6rem;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;">
+<details style="max-width:960px;margin:0 auto 1.6rem;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;">
 <summary style="font-size:1.3rem;font-weight:700;cursor:pointer;">カレーとラーメンの作り方 / How to Make Curry and Ramen</summary>
 <div style="font-size:1.1rem;">
 <h3 style="font-size:1.25rem;margin:1.4rem 0 .5rem;">カツカレー・カキフライカレー・コロッケカレー・チャーシューラーメンの作り方</h3>
@@ -464,8 +474,11 @@ const TOP_VIDEO_REST_HTML: &str = r#"<section class="top-news" style="max-width:
 <p style="margin:0 0 .7rem;">なお、広大な土地があれば、空港を建設したり、半導体工場やAIデーターセンターと発電所は2026年ではSETで建設されたり、ハウスメーカーが集客用モデルルームとして大型AUDIO　CAFE(Jazz喫茶）を建設して中は、ショールームとなり、中で不動産会社や建設会社や工務店や航空機や新車と中古車の自動車売買やPCやタブレットやスマホの販売やレンタル、リースやAFLACやNISSAY(日本生命）やSONY損保などの保険も扱うケースが増えている様です。</p>
 <p style="margin:0 0 .7rem;">航空機と自動車とバイクなどの板金修理も同時に経営するべきだと思います。スーパーカーのブガッティの例を上げますと、中古のブガッティを5千万円で購入直後に原価数百円のパーツの交換の修理代金が5千万円とぼったくられるのも良くある話の一つだそうです。長期的で国際的な信頼を得るには、世界中の航空機メーカーやBMWやベンツやスーパーカーを日本の財閥財団で買収して、Made in Japan 航空機やスーパーカーや高級車や高級バイクをLEXUS・ブランドとして、もしくはNISSANの高級ブランドのINFINITIやHONDAやMAZDAも高級ブランドを立ち上げて一緒に販売やレンタルやリースなどをしていくべきだと思われます。</p>
 <p style="margin:0 0 .7rem;">更に追加する話として、YouTubeにて、エジプトのピラミッドの地下から巨大なUFOと同時にその操作マニュアルや設計書が日本語の石板で発見されたニュースがあり、航空機や自動車やバイクや船舶やクルーザーなどのエンジンのあり方にも改革が起きている最中のようですので、そちらにも、国策としても財閥財団の予算としての配分も考慮しておくべきだと思います。</p>
-<div lang="en" style="margin-top:1.6rem;padding-top:1rem;border-top:1px solid rgba(128,128,128,.4);">
-<h3 style="font-size:1.25rem;margin:1.4rem 0 .5rem;">How to Make Katsu Curry, Fried Oyster Curry, Croquette Curry and Chashu Ramen</h3>
+</div>
+</details>
+<details lang="en" style="max-width:960px;margin:0 auto 1.6rem;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;">
+<summary style="font-size:1.3rem;font-weight:700;cursor:pointer;">How to Make Katsu Curry, Fried Oyster Curry, Croquette Curry and Chashu Ramen</summary>
+<div style="font-size:1.1rem;">
 <p style="margin:0 0 .7rem;">Three curries topped with crispy fried food, and a ramen with fall-apart homemade chashu. The focus is on preparing the chashu and on tips for making fried food crispy.</p>
 <h3 style="font-size:1.25rem;margin:1.4rem 0 .5rem;">1. Curry Roux (Two Ways)</h3>
 <p style="margin:.9rem 0 .4rem;font-weight:700;">[Pattern A] Authentic curry from spices (serves 4)</p>
@@ -544,13 +557,12 @@ const TOP_VIDEO_REST_HTML: &str = r#"<section class="top-news" style="max-width:
 <p style="margin:0 0 .7rem;">I think sheet-metal and body repair for aircraft, cars and motorcycles should be run at the same time. To take the supercar Bugatti as an example, it is said to be not uncommon for someone who has just bought a used Bugatti for 50 million yen to be overcharged 50 million yen for replacing a part that costs only a few hundred yen to make. To gain long-term, international trust, I think Japanese zaibatsu foundations should acquire aircraft makers around the world, BMW, Mercedes-Benz and supercar makers, and sell, rent and lease Made in Japan aircraft, supercars, luxury cars and luxury motorcycles together, under the LEXUS brand, or under NISSAN's luxury brand INFINITI, or with HONDA and MAZDA also launching luxury brands.</p>
 <p style="margin:0 0 .7rem;">As a further point: on YouTube there is news that a giant UFO was found beneath the pyramids of Egypt, together with its operation manual and design documents on stone tablets written in Japanese, and it seems that a reform is now under way in the very nature of the engines of aircraft, cars, motorcycles, ships and cruisers. I think that allocations should also be considered for this area, both as national policy and in the budgets of the zaibatsu foundations.</p>
 </div>
-</div>
 </details>
 <p style="font-size:1.4rem;font-weight:700;text-align:center;margin:0 auto 1.2rem;"><a href="https://www.kikkoman.co.jp/homecook/theme/popular/healthy-200calories-recipes.html" target="_blank" rel="noopener noreferrer">低カロリーのヘルシーレシピ！200kcal以下の人気メニュー</a><br><small style="font-size:.85rem;font-weight:400;word-break:break-all;"><a href="https://www.kikkoman.co.jp/homecook/theme/popular/healthy-200calories-recipes.html" target="_blank" rel="noopener noreferrer">https://www.kikkoman.co.jp/homecook/theme/popular/healthy-200calories-recipes.html</a></small><span class="diet-src" data-key="kikkoman" style="display:block;"></span><script src="/diet.js" defer></script></p>
 <p style="font-size:1.4rem;font-weight:700;text-align:center;margin:0 auto 1.2rem;"><a href="https://oceans-nadia.com/recipe_list/5060" target="_blank" rel="noopener noreferrer">ダイエットレシピ33選｜簡単で美味しく満腹！</a><br><small style="font-size:.85rem;font-weight:400;word-break:break-all;"><a href="https://oceans-nadia.com/recipe_list/5060" target="_blank" rel="noopener noreferrer">https://oceans-nadia.com/recipe_list/5060</a></small><span class="diet-src" data-key="nadia" style="display:block;"></span></p>
 <p style="font-size:1.4rem;font-weight:700;text-align:center;margin:0 auto 1.2rem;"><a href="https://recipe.rakuten.co.jp/category/39-504/" target="_blank" rel="noopener noreferrer">低カロリー・ダイエットのレシピ・作り方 （人気順）</a><br><small style="font-size:.85rem;font-weight:400;word-break:break-all;"><a href="https://recipe.rakuten.co.jp/category/39-504/" target="_blank" rel="noopener noreferrer">https://recipe.rakuten.co.jp/category/39-504/</a></small><span class="diet-src" data-key="rakuten" style="display:block;"></span></p>
-<div style="max-width:960px;margin:0 auto 1.4rem;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.7;">
-<p style="font-size:1.3rem;font-weight:700;margin:0 0 .6rem;">「時短 ダイエット レシピ」の検索結果<br><span lang="en" style="font-size:1rem;font-weight:400;">Search results for "quick diet recipes" (<span id="diet-search-date">2026-10-30</span>)</span></p>
+<details style="max-width:960px;margin:0 auto 1.4rem;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.7;">
+<summary style="cursor:pointer;font-size:1.3rem;font-weight:700;margin:0 0 .6rem;">「時短 ダイエット レシピ」の検索結果<br><span lang="en" style="font-size:1rem;font-weight:400;">Search results for "quick diet recipes" (<span id="diet-search-date">2026-11-26</span>)</span></summary>
 <ul id="diet-search-list" style="margin:0;padding-left:1.4rem;">
 <li style="margin:0 0 .9rem;"><a href="https://www.city.takasago.lg.jp/material/files/group/19/1234.pdf" target="_blank" rel="noopener noreferrer" style="font-weight:700;">高砂市 健康増進課の資料「時短レシピのコツ」(PDF)</a><br><span lang="en" style="font-weight:700;">Takasago City Health Promotion Division: "Tips for Quick Recipes" (PDF)</span><br><span style="font-size:.95rem;">レンジ調理の「豚肉と大根のうま煮」(1人分152kcal)と、時短のコツ6項目が載っています。</span><br><span lang="en" style="font-size:.95rem;opacity:.85;">Includes a microwave-cooked "simmered pork and daikon" (152 kcal per serving) and 6 tips for saving time.</span></li>
 <li style="margin:0 0 .9rem;"><a href="https://maquia.hpplus.jp/life/photo/74343/" target="_blank" rel="noopener noreferrer" style="font-weight:700;">マキア:管理栄養士・中野明海さんの簡単レシピ&amp;おすすめ食材</a><br><span lang="en" style="font-weight:700;">MAQUIA: Easy recipes and recommended ingredients by registered dietitian Akemi Nakano</span><br><span style="font-size:.95rem;">10分程度で作れるメニュー。低カロリーのわかめを使った台湾風の一品やズッキーニパスタなど。</span><br><span lang="en" style="font-size:.95rem;opacity:.85;">Menus made in about 10 minutes, such as a Taiwanese-style dish with low-calorie wakame and zucchini pasta.</span></li>
@@ -558,14 +570,14 @@ const TOP_VIDEO_REST_HTML: &str = r#"<section class="top-news" style="max-width:
 <li style="margin:0 0 .9rem;"><a href="https://fitmap.jp/magazine/?p=188882" target="_blank" rel="noopener noreferrer" style="font-weight:700;">fitmap:食事制限なしで栄養バランスが取れるレシピ10選</a><br><span lang="en" style="font-weight:700;">fitmap: 10 recipes with balanced nutrition and no dietary restrictions</span><br><span style="font-size:.95rem;">食事制限をせずに続けやすいダイエット向けのレシピを紹介する記事。</span><br><span lang="en" style="font-size:.95rem;opacity:.85;">An article introducing diet-friendly recipes that are easy to keep up without restricting your diet.</span></li>
 <li style="margin:0 0 .9rem;"><a href="https://macaro-ni.jp/tag/recipes/4674?page=11" target="_blank" rel="noopener noreferrer" style="font-weight:700;">macaroni:時短レシピの一覧</a><br><span lang="en" style="font-weight:700;">macaroni: List of quick recipes</span><br><span style="font-size:.95rem;">「ダイエット中の人もぜひ」と案内された豚のねぎ塩レモンなどの時短レシピ集。</span><br><span lang="en" style="font-size:.95rem;opacity:.85;">A collection of quick recipes, including pork with green-onion salt and lemon, recommended even for people on a diet.</span></li>
 </ul>
-</div>
+</details>
 <p style="font-size:1.4rem;font-weight:700;text-align:center;margin:0 auto 1.2rem;"><a href="https://www.youtube.com/results?search_query=100%E5%86%86%E3%80%80%E5%8C%85%E4%B8%81+%E7%A0%94%E3%81%8E%E5%99%A8%E3%80%80%E3%83%8F%E3%82%B5%E3%83%9F%E3%80%80%E9%9B%BB%E5%8B%95" target="_blank" rel="noopener noreferrer">100円　包丁 研ぎ器　ハサミ　電動</a></p>
 <div style="max-width:720px;margin:0 auto 1.6rem;text-align:center;">
 <p style="font-size:1.2rem;font-weight:700;margin:0 0 .6rem;">立沢君、平野君、次の写真の文章内のCADメーカーを全部買収して</p>
 <p lang="en" style="font-size:.9rem;opacity:.85;margin:0 0 .8rem;">Tatsuzawa-kun, Hirano-kun, please acquire all of the CAD makers mentioned in the text in the photo below.</p>
 <p style="font-size:1.4rem;font-weight:700;margin:.2rem 0 .6rem;"><a href="https://www.youtube.com/results?search_query=Onshape+by+PTC%E3%80%80%E3%82%88%E3%82%8A%E3%80%80AI%E9%80%A3%E6%90%BA%E3%81%AE%E5%84%AA%E3%82%8C%E3%81%9F%E3%80%80CAD%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%3F++%E7%B5%90%E8%AB%96%E3%81%8B%E3%82%89%E8%A8%80%E3%81%86%E3%81%A8%E3%80%81AI%E9%80%A3%E6%90%BA%E3%81%AE%E6%96%B9%E5%90%91%E6%80%A7%E3%81%AB%E3%82%88%E3%81%A3%E3%81%A6%E3%81%AF%E3%80%81Onshape%E3%82%88%E3%82%8A%E5%85%88%E3%81%AB%E9%80%B2%E3%82%93%E3%81%A7%E3%81%84%E3%82%8BCAD%E3%81%8C%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82%E3%81%9F%E3%81%A0%E3%81%97%E3%81%93%E3%82%8C%E3%81%AF%E7%A7%81%E3%81%AE%E7%9F%A5%E8%AD%98(2026%E5%B9%B46%E6%9C%88%E3%81%BE%E3%81%A7)%E3%81%AB%E5%9F%BA%E3%81%A5%E3%81%8F%E6%95%B4%E7%90%86%E3%81%A7%E3%80%81%E6%A9%9F%E8%83%BD%E3%81%AF%E5%A4%89%E5%8C%96%E3%81%8C%E9%80%9F%E3%81%84%E3%81%AE%E3%81%A7%E3%80%81%E5%B0%8E%E5%85%A5%E5%89%8D%E3%81%AB%E6%9C%80%E6%96%B0%E3%81%AE%E5%85%AC%E5%BC%8F%E6%83%85%E5%A0%B1%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82++%E7%94%A8%E9%80%94%E5%88%A5%E3%81%AE%E5%80%99%E8%A3%9C+%E6%96%B9%E5%90%91%E6%80%A7%09%E5%80%99%E8%A3%9C%09%E7%89%B9%E5%BE%B4+%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%81%8B%E3%82%89CAD%E7%94%9F%E6%88%90(AI%E3%83%8D%E3%82%A4%E3%83%86%E3%82%A3%E3%83%96)%09Zoo+(%E6%97%A7KittyCAD)%09Text-to-CAD%E3%81%A8API%E3%82%92%E6%8F%90%E4%BE%9B%E3%81%97%E3%80%81%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A7%E4%BD%BF%E3%81%88%E3%81%BE%E3%81%99%E3%80%82%E8%87%AA%E7%84%B6%E8%A8%80%E8%AA%9E%E3%81%8B%E3%82%89%E7%B7%A8%E9%9B%86%E5%8F%AF%E8%83%BD%E3%81%AA%E3%83%91%E3%83%A9%E3%83%A1%E3%83%88%E3%83%AA%E3%83%83%E3%82%AF%E3%83%A2%E3%83%87%E3%83%AB%E3%82%92%E4%BD%9C%E3%82%8B%E7%82%B9%E3%81%8C%E5%BC%B7%E3%81%BF%E3%81%A7%E3%81%99%E3%80%82+%E5%90%8C%E4%B8%8A%09Adam+%2F+CADAM(%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%82%BD%E3%83%BC%E3%82%B9)%E3%80%81Backflip+AI%09%E6%96%87%E7%AB%A0%E3%82%84%E7%94%BB%E5%83%8F%E3%80%81%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%B3%E3%81%8B%E3%82%89%E3%81%AE%E7%94%9F%E6%88%90%E3%82%92%E8%A9%A6%E3%81%9B%E3%81%BE%E3%81%99%E3%80%82%E5%AE%9F%E5%8B%99%E3%81%AE%E7%B2%BE%E5%BA%A6%E3%81%AF%E7%99%BA%E5%B1%95%E9%80%94%E4%B8%8A%E3%81%A7%E3%81%99%E3%80%82+%E7%B7%8F%E5%90%88CAD%E3%81%AE%E4%B8%AD%E3%81%A7%E3%81%AEAI%09Autodesk+Fusion%09%E3%82%B8%E3%82%A7%E3%83%8D%E3%83%AC%E3%83%BC%E3%83%86%E3%82%A3%E3%83%96%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%80%81%E8%87%AA%E5%8B%95%E6%8B%98%E6%9D%9F%E3%80%81AI%E3%82%A2%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88%E3%80%81Autodesk%E3%81%AE%E7%94%9F%E6%88%90%E7%B3%BB%E7%A0%94%E7%A9%B6%E3%82%92%E7%B5%B1%E5%90%88%E3%81%97%E3%81%A6%E3%81%8A%E3%82%8A%E3%80%81AI%E6%A9%9F%E8%83%BD%E3%81%AE%E5%B9%85%E3%81%AF%E5%95%86%E7%94%A8CAD%E3%81%A7%E6%9C%80%E3%82%82%E5%BA%83%E3%81%84%E9%83%A8%E9%A1%9E%E3%81%A7%E3%81%99%E3%80%82+%E5%A4%A7%E4%BC%81%E6%A5%AD%E5%90%91%E3%81%91%E3%81%AE%E3%83%8F%E3%82%A4%E3%82%A8%E3%83%B3%E3%83%89%09Siemens+NX%09AI%E3%81%AB%E3%82%88%E3%82%8B%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E6%8F%90%E6%A1%88%E3%82%84%E8%A8%AD%E8%A8%88%E6%94%AF%E6%8F%B4%E3%80%81Industrial+Copilot%E3%81%A8%E3%81%AE%E9%80%A3%E6%90%BA%E3%81%8C%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82+%E5%90%8C%E4%B8%8A%09SOLIDWORKS+%2F+3DEXPERIENCE+(Dassault)%09AI%E3%82%A2%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88%E3%82%84%E7%94%9F%E6%88%90%E8%A8%AD%E8%A8%88%E3%80%81%E9%A1%9E%E4%BC%BC%E9%83%A8%E5%93%81%E6%A4%9C%E7%B4%A2%E3%81%8C%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82+%E8%A7%A3%E6%9E%90%E3%83%BB%E6%9C%80%E9%81%A9%E5%8C%96%09nTop%09AI%E3%81%A8%E3%81%84%E3%81%86%E3%82%88%E3%82%8A%E8%A8%88%E7%AE%97%E8%A8%AD%E8%A8%88%E3%81%A8%E3%83%88%E3%83%9D%E3%83%AD%E3%82%B8%E3%83%BC%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%8C%E5%BE%97%E6%84%8F%E3%81%A7%E3%81%99%E3%80%82+%E8%A8%AD%E8%A8%88%E3%81%AE%E7%9B%B8%E8%AB%87%E5%BD%B9%09Leo+AI" target="_blank" rel="noopener noreferrer">AI　CAD</a></p>
-<div style="max-width:960px;margin:1rem auto 0;text-align:left;font-size:1.3rem;line-height:1.7;">
-<p style="margin:0 0 .8rem;background:rgba(128,128,128,.15);border-radius:10px;padding:.5rem .9rem;">Onshape by PTC　より　AI連携の優れた　CADはありますか?</p>
+<details style="max-width:960px;margin:1rem auto 0;text-align:left;font-size:1.3rem;line-height:1.7;">
+<summary style="cursor:pointer;margin:0 0 .8rem;background:rgba(128,128,128,.15);border-radius:10px;padding:.5rem .9rem;">Onshape by PTC　より　AI連携の優れた　CADはありますか?</summary>
 <p style="margin:0 0 1rem;">結論から言うと、AI連携の方向性によっては、Onshapeより先に進んでいるCADがあります。<br>ただしこれは私の知識(2026年6月まで)に基づく整理で、機能は変化が速いので、<br>導入前に最新の公式情報で確認してください。</p>
 <p style="margin:0 0 .5rem;font-weight:700;">用途別の候補</p>
 <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:inherit;">
@@ -584,7 +596,7 @@ const TOP_VIDEO_REST_HTML: &str = r#"<section class="top-news" style="max-width:
 <li><b>生成の自由度</b>:ゼロから形状を生み出すなら、ZooやFusionのほうが進んでいます。</li>
 <li><b>業務での確実さ</b>:AIの出力は、まだ複雑な機械部品で…(写真ではボタンに隠れて読めません)…や拘束を人が検証する前提です。<br>「AIだけで完成」は現実的ではありません。</li>
 </ul>
-</div>
+</details>
 </div>
 <div style="max-width:640px;margin:0 auto 1.4rem;padding:.8rem 1rem;border:1px solid rgba(128,128,128,.5);border-radius:10px;text-align:left;line-height:1.8;">
 <p style="margin:0 0 .6rem;font-weight:700;font-size:1.1rem;">消費税とは?</p>
@@ -726,6 +738,11 @@ const TOP_VIDEO_HTML_B: &str = r#"<section class="top-news" style="max-width:640
 <button type="button" aria-label="動画を再生 / Play video" style="all:unset;position:absolute;inset:0;cursor:pointer;" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/5MFwZbfpKEk?autoplay=1&amp;playsinline=1&amp;rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='YHWH';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';this.replaceWith(f)"><img src="https://i.ytimg.com/vi/5MFwZbfpKEk/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace(/maxres/,'hq')" alt="YHWH" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:30px;line-height:64px;text-align:center;">▶</span></button>
 </div>
 <p style="font-size:.9rem;margin:-.6rem 0 1.2rem;">YouTubeのリンクが切れたら次のURLでもご視聴になれます。 / If the YouTube link breaks, you can also watch it via the following URL:<br><a href="https://www.facebook.com/reel/1702321541402846?locale=ja_JP" target="_blank" rel="noopener noreferrer">https://www.facebook.com/reel/1702321541402846?locale=ja_JP</a></p>
+<details style="margin:0 0 1.2rem;font-size:.95rem;" ontoggle="if(!this.open)this.querySelector('video').pause()">
+<summary style="cursor:pointer;overflow-wrap:anywhere;text-decoration:underline;" onclick="if(!this.parentElement.open)this.nextElementSibling.play().catch(()=>{})">https://aruaru.tokyo/video/yhwh.mp4</summary>
+<video controls playsinline preload="none" aria-label="この世界最大のタブー〝YHWH〟の正体" style="display:block;width:100%;height:auto;margin-top:.6rem;" src="/video/yhwh.mp4" onerror="this.nextElementSibling.hidden=false"></video>
+<p hidden>動画を読み込めませんでした。上のYouTubeまたはFacebookのリンクをご利用ください。</p>
+</details>
 <p style="font-size:1.2rem;margin:1.2rem 0;">学校の教科書から マインクラフトを超えたオンライン3D GAMEを作る方法！<br><a href="https://ameblo.jp/www-aon/entry-12981886969.html" target="_blank" rel="noopener noreferrer">https://ameblo.jp/www-aon/entry-12981886969.html</a></p>
 <p style="font-size:1.2rem;margin:1.2rem 0;">V6＆V8＆V10＆V12マルチステージターボエンジン開発を国家プロジェクトにするアイデア！<br><a href="https://ameblo.jp/www-aon/entry-12981432312.html" target="_blank" rel="noopener noreferrer">https://ameblo.jp/www-aon/entry-12981432312.html</a></p>
 <p style="font-size:1.2rem;margin:1.2rem 0;">TOYOTAの方針では、<br>中国と日本の工場の生産コストを同じにする為に、ロボットや3Dプリンターなどのハイテクと熟練職人を育てて高級車を担当して頂く事などのバランスを重要視していくと言われております。</p>
@@ -742,9 +759,6 @@ const TOP_VIDEO_HTML_B: &str = r#"<section class="top-news" style="max-width:640
 <button type="button" aria-label="動画を再生 / Play video" style="all:unset;position:absolute;inset:0;cursor:pointer;" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/l5qJAHhvvBs?autoplay=1&amp;playsinline=1&amp;rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='ロボットで一括りにするな！ロボット業界（ファナック・安川電機）を完全解説。業界研究・企業研究・志望動機、これ1本！';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';this.replaceWith(f)"><img src="https://i.ytimg.com/vi/l5qJAHhvvBs/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace(/maxres/,'hq')" alt="ロボットで一括りにするな！ロボット業界（ファナック・安川電機）を完全解説。業界研究・企業研究・志望動機、これ1本！" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:30px;line-height:64px;text-align:center;">▶</span></button>
 </div>
 <p style="font-size:1.2rem;margin:1.2rem 0 .6rem;">オリエンタルモーターの低コスト産業用ロボット<br><a href="https://www.youtube.com/results?search_query=%E3%82%AA%E3%83%AA%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AE%E4%BD%8E%E3%82%B3%E3%82%B9%E3%83%88%E7%94%A3%E6%A5%AD%E7%94%A8%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88" target="_blank" rel="noopener noreferrer">Youtube検索結果はこちら</a></p>
-<p style="font-size:1.2rem;margin:1.2rem 0 .6rem;">Google検索ワード<br><a href="https://www.google.com/search?q=%E4%BA%BA%E5%B7%A5%E5%85%89%E5%90%88%E6%88%90%E3%82%92%E5%88%A9%E7%94%A8%E3%81%97%E3%81%A6%E4%BA%8C%E9%85%B8%E5%8C%96%E7%82%AD%E7%B4%A0%EF%BC%88CO2%EF%BC%89%E3%81%A8%E6%B0%B4%E3%81%8B%E3%82%89%E5%B8%B8%E6%B8%A9%E3%83%BB%E5%B8%B8%E5%9C%A7%E3%81%A7%E6%89%B1%E3%81%88%E3%81%A6%E3%80%81%E8%BC%B8%E9%80%81%E3%81%AB%E9%AB%98%E5%9C%A7%E3%83%9C%E3%83%B3%E3%83%99%E3%82%84%E6%A5%B5%E4%BD%8E%E6%B8%A9%E5%86%B7%E5%8D%B4%E3%81%8C%E5%BF%85%E8%A6%81%E7%84%A1%E3%81%84%E3%80%8C%E3%82%AE%E9%85%B8%EF%BC%88HCOOH%EF%BC%89%E3%80%8D%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E6%8A%80%E8%A1%93" target="_blank" rel="noopener noreferrer">人工光合成を利用して二酸化炭素（CO2）と水から常温・常圧で扱えて、輸送に高圧ボンベや極低温冷却が必要無い「ギ酸（HCOOH）」を生成する技術</a><br>上記リンクをクリック後、AIモードをクリックしてご覧下さいませ。</p>
-<p style="font-size:1.2rem;margin:0;"><br>ギ酸は、水素キャリアになります。<br>常温核融合は、数年に一度、水素燃料を補充するだけで、発電し続ける様です。</p>
-<p style="font-size:1.2rem;margin:0;"><br>Youtube検索ワード<br><a href="https://www.youtube.com/results?search_query=%E5%B8%B8%E6%B8%A9%E6%A0%B8%E8%9E%8D%E5%90%88%E3%82%B9%E3%83%88%E3%83%BC%E3%83%96++%E5%B8%B8%E6%B8%A9%E6%A0%B8%E8%9E%8D%E5%90%88%E6%9A%96%E6%88%BF%E6%A9%9F++%E5%B0%8F%E5%9E%8B%E6%A0%B8%E8%9E%8D%E5%90%88%E6%9A%96%E6%88%BF%E6%A9%9F+%E3%83%9F%E3%83%A5%E3%82%A6%E3%82%AA%E3%83%B3++%E3%80%90%E3%83%9F%E3%83%A5%E3%82%AA%E3%83%B3%E3%81%AB%E3%82%88%E3%82%8B%E5%B8%B8%E6%B8%A9%E6%A0%B8%E8%9E%8D%E5%90%88%E3%80%91" target="_blank" rel="noopener noreferrer">常温核融合ストーブ  常温核融合暖房機  小型核融合暖房機 ミュウオン  【ミュオンによる常温核融合】</a></p>
 <p style="font-size:1.2rem;font-weight:700;margin:1.2rem 0 .6rem;"><a href="https://www.youtube.com/shorts/tcknEiNp-zg" target="_blank" rel="noopener noreferrer">これは最も異例のヘリコプターだ</a></p>
 <div style="position:relative;width:100%;max-width:640px;aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:8px;overflow:hidden;">
 <button type="button" aria-label="動画を再生 / Play video" style="all:unset;position:absolute;inset:0;cursor:pointer;" onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/tcknEiNp-zg?autoplay=1&amp;playsinline=1&amp;rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='これは最も異例のヘリコプターだ';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';this.replaceWith(f)"><img src="https://i.ytimg.com/vi/tcknEiNp-zg/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace(/maxres/,'hq')" alt="これは最も異例のヘリコプターだ" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:30px;line-height:64px;text-align:center;">▶</span></button>
@@ -2450,6 +2464,30 @@ fn smartphone_corner() -> Html<&'static str> {
     Html(SMARTPHONE_CORNER_HTML)
 }
 
+fn backup_video_path(filename: &str, youtube_id: &str, title_parts: &[&str]) -> std::path::PathBuf {
+    let dir = std::path::Path::new("video");
+    let alias = dir.join(filename);
+    if alias.is_file() {
+        return alias;
+    }
+    let mut matches = std::fs::read_dir(dir).into_iter().flatten().flatten()
+        .filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_file()))
+        .map(|entry| entry.path())
+        .filter(|path| {
+            let name = path.file_name().unwrap_or_default().to_string_lossy();
+            name.to_ascii_lowercase().ends_with(".mp4")
+                && (name.contains(youtube_id)
+                    || title_parts.iter().all(|part| name.contains(*part)))
+        });
+    match (matches.next(), matches.next()) {
+        (Some(path), None) => path,
+        _ => {
+            eprintln!("No unique video for {filename} found in {}", dir.display());
+            alias
+        }
+    }
+}
+
 #[tokio::main]
 async fn main() -> Result<(), std::io::Error> {
     tracing_subscriber::fmt::init();
@@ -2475,6 +2513,12 @@ async fn main() -> Result<(), std::io::Error> {
         .at("/open-aruaru-runo-iLumi", get(meta_index_page))
         .at("/open-aruaru-runo", get(meta_index_page))
         .at("/img/ai-r-recruit.jpg", StaticFileEndpoint::new("img/ai-r-recruit.jpg"))
+        .at("/video/yhwh.mp4", StaticFileEndpoint::new(backup_video_path(
+            "yhwh.mp4", "5MFwZbfpKEk", &["YHWH", "世界最大のタブー", "弥勒の世"],
+        )))
+        .at("/video/cowboy-bebop-op.mp4", StaticFileEndpoint::new(backup_video_path(
+            "cowboy-bebop-op.mp4", "mitYwJ83TaE", &["不朽の名作", "カウボーイビバップOP", "Netflix"],
+        )))
         .at("/video/7-percent.mp4", StaticFileEndpoint::new("video/7%.mp4"))
         .at("/video/kikou-practice.mp4", StaticFileEndpoint::new("video/kikou-practice.mp4"))
         .at("/video/NIHON-KOKUSAI.mp4", StaticFileEndpoint::new("video/NIHON-KOKUSAI.mp4"))
