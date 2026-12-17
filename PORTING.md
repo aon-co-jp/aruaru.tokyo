@@ -331,3 +331,11 @@ location /some-path/ {
 ## 2026-11-28 url 2.5.9 (RUSTSEC-2026-0592)
 **日本語**: Cargo.lock の url を 2.5.8→2.5.9 に更新(API変更なし)。テスト成功。VPSは再ビルド未実施。
 **English**: Bumped url 2.5.8 to 2.5.9 in Cargo.lock (no API change). Tests pass. VPS not rebuilt yet.
+
+## aruaru.tokyo — migration checklist / 移行時の確認
+
+On the homepage, check that the Ameblo link appears directly below GitHub and opens the intended blog on mobile and desktop.
+
+トップページの GitHub の直下に Ameblo が表示され、スマートフォンと PC で目的のブログが開くことを確認します。
+
+Record the revision, environment, expected and actual results. / 対象コミット、環境、期待値、実測値を記録します。
