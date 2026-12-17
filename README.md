@@ -260,3 +260,11 @@ VPS上ではsystemdサービスとして`127.0.0.1:4100`にバインドし、ngi
 ## 2026-11-29 追記: Versionless(.v1 の即削除) / Versionless: `.v1` removed at once
 **日本語**: 自前APIの名前から `.v1` を外しました(`POST /tokyo_aruaru.Site/ListRepos・TokoroUnlock`)。ページ内の呼び出しも同時に変更済みで、旧名(`.v1`)は404になります。ビルド(WSL、試験なし・コンパイルのみ)は成功。**未確認**: 実サーバーでの新旧の実測と本番(VPS)への反映は未実施(反映時はサーバーとページを同時に入れ替えること)。
 **English**: `.v1` was removed from our own API name (`POST /tokyo_aruaru.Site/ListRepos・TokoroUnlock`); the in-page callers were changed together, and the old `.v1` name now returns 404. Built in WSL (試験なし・コンパイルのみ). **Unverified**: live old/new measurements and the production (VPS) swap are not done (swap the server and the page together).
+
+## Compatibility check / 互換性の確認
+
+On the homepage, check that the Ameblo link appears directly below GitHub and opens the intended blog on mobile and desktop.
+
+トップページの GitHub の直下に Ameblo が表示され、スマートフォンと PC で目的のブログが開くことを確認します。
+
+[PORTING.md](PORTING.md) · [POLICY.md](POLICY.md) · [AGENTS.md](AGENTS.md)
