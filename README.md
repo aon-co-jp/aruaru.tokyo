@@ -270,3 +270,8 @@ On the homepage, check that the Ameblo link appears directly below GitHub and op
 トップページの GitHub の直下に Ameblo が表示され、スマートフォンと PC で目的のブログが開くことを確認します。
 
 [PORTING.md](PORTING.md) · [POLICY.md](POLICY.md) · [AGENTS.md](AGENTS.md)
+
+
+## 就職活動案内
+
+両サイトの検索欄の直下に、フルリモート希望の就職活動案内を追加。履歴書・職歴書のPDF/Excelは書類名をリンク表示し、URL文字列は本文に出さない。
