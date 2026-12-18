@@ -35,3 +35,8 @@ VPS上ではsystemdサービスとして`127.0.0.1:4100`にバインドし、ngi
 - [open-raid-z](https://github.com/aon-co-jp/open-raid-z) — 開発ルールの正本
 - [aruaru-easyweb](https://github.com/aon-co-jp/aruaru-easyweb) — OTP認証・サイト管理サーバー(tokio+hyper製)
 - [audiocafe.tokyo](https://github.com/aon-co-jp/audiocafe-tokyo)(PHP)
+
+
+## 就職活動案内
+
+両サイトの検索欄の直下に、フルリモート希望の就職活動案内を追加。履歴書・職歴書のPDF/Excelは書類名をリンク表示し、URL文字列は本文に出さない。
