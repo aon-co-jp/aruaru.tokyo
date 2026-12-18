@@ -53,3 +53,10 @@
 Keep the homepage link order consistent across screen sizes.
 
 画面幅にかかわらずトップページのリンク順を維持します。
+
+
+## Site notice change / サイト案内の変更
+
+**日本語:** 両サイトの検索欄の直下に、フルリモート希望の就職活動案内を追加。履歴書・職歴書のPDF/Excelは書類名をリンク表示し、URL文字列は本文に出さない。
+
+**English:** Added a full-remote job-seeking notice immediately below both site search bars. Resume/work-history PDF and Excel files are linked by document labels; raw URLs are not rendered in the page text.
