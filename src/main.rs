@@ -84,6 +84,8 @@ const ONLINE_LEARNING_HTML: &str = r#"<div class="online-learning" style="margin
 
 /// ユーザー提供のブログ記事(タイトルをリンクテキストにし、URLそのものは
 /// 表示しない、2026-07-20追記)。
+const AUDIO_RECOMMENDATIONS_HTML: &str = include_str!("recommended_audio.html");
+
 const TOP_VIDEO_HTML: &str = r#"<p style="max-width:960px;margin:1rem auto .8rem;font-size:1.3rem;font-weight:700;text-align:center;">ネットから転載致しました。</p>
 <div style="max-width:960px;margin:0 auto 1.4rem;padding:1.4rem 1.6rem;background:#fff;color:#1e2a5e;border-radius:12px;text-align:left;line-height:1.6;box-shadow:0 1px 6px rgba(0,0,0,.25);">
 <p style="margin:0 0 .3rem;font-weight:700;color:#e07b39;font-size:1rem;">フリーランス市場の現在地</p>
@@ -1889,6 +1891,7 @@ async fn top(Query(q): Query<TopQuery>) -> Html<String> {
 <div style="position:relative;max-width:560px;aspect-ratio:16/9;cursor:pointer;background:#000;margin:1rem 0 0" title="クリックで再生" onclick="this.innerHTML='&lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/TwEdf7aJ6yk?autoplay=1&quot; style=&quot;width:100%;height:100%;border:0&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen&gt;&lt;/iframe&gt;'"><img src="https://i.ytimg.com/vi/TwEdf7aJ6yk/maxresdefault.jpg" onerror="this.onerror=null;this.src=this.src.replace(/maxres/,'hq')" alt="【海外の反応】「日本人は音楽の英才教育を…" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:3rem;color:#fff;text-shadow:0 0 8px #000">▶</span></div><p style="margin:.3rem 0 0"><a href="https://www.youtube.com/watch?v=TwEdf7aJ6yk" target="_blank" rel="noopener noreferrer">▶️ 【海外の反応】「日本人は音楽の英才教育を受けてるのか？」日本の音楽が今世界を席巻している理由に外国人が熱狂</a></p>
 {AEON_TRAINING_HTML}
 {TOP_VIDEO_HTML}
+{AUDIO_RECOMMENDATIONS_HTML}
 {TOP_INTRO_HTML}
     {AI_DRIVEN_RESEARCH_HTML}
     {GOV_LINE_HTML}
