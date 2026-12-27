@@ -12,6 +12,17 @@ use serde::Deserialize;
 
 mod i18n;
 mod meta_index;
+mod news_backup;
+mod site_panel;
+
+#[handler]
+async fn news_backup_page(req: &poem::Request) -> poem::Response {
+    use poem::IntoResponse;
+    match news_backup::render(req.uri().query().unwrap_or("")).await {
+        Ok(body)=>Html(body).into_response(),
+        Err(status)=>StatusCode::from_u16(status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR).into_response(),
+    }
+}
 
 const ARUARU_EASYWEB_URL: &str = "https://runo.tokyo/";
 
@@ -1664,6 +1675,7 @@ async fn top(Query(q): Query<TopQuery>) -> Html<String> {
     let claude_code_desktop_search = youtube_search_link("AI駆動開発 CLAUDE CODE DESKTOP", "AI駆動開発 CLAUDE CODE DESKTOP");
 
     let patent_html = patent_top_html();
+    let panel = site_panel::panel();
     let body = format!(
         r#"<!DOCTYPE html>
 <html lang="ja">
@@ -1678,6 +1690,7 @@ async fn top(Query(q): Query<TopQuery>) -> Html<String> {
 {SITE_SEARCH_HTML}
 
 {JOB_SEEKING_HTML}
+{panel}
 {GITHUB_LINE_HTML}
 {patent_html}
 {AMP_LINK_HTML}
@@ -2504,6 +2517,7 @@ async fn main() -> Result<(), std::io::Error> {
     let bind = std::env::var("ARUARU_TOKYO_BIND").unwrap_or_else(|_| "0.0.0.0:4100".to_string());
     let app = Route::new()
         .at("/", get(top))
+        .at("/news-backup", get(news_backup_page))
         .at("/healthz", get(healthz))
         .at("/smartphone-corner.html", get(smartphone_corner))
         .at("/smartphone", get(smartphone_page))
